@@ -107,7 +107,7 @@ const About = () => {
                   <div className="flex flex-col w-full md:text-xl text-md">
                     {experiences.map((exp, index) => (
                       <p className="text-white" key={index}>
-                        ~ {getYearsOfExperience(exp.start, exp.end)}
+                        {getYearsOfExperience(exp.start, exp.end)}
                         {" @ "}
                         <a
                           href={exp.link}
@@ -127,7 +127,7 @@ const About = () => {
                 after={`I have developed deep expertise in JavaScript and TypeScript through extensive work with React.js, Node.js, and React Native. My portfolio includes building applications using various frameworks and technologies, along with database engines like MongoDB and PostgreSQL.`}
               >
                 <span className={hoverableTextStyles}>
-                  {"~" + getYearsOfExperience()} of hands-on experience.
+                  {getYearsOfExperience()} of hands-on experience.
                   <PopoverIcon isMobile={isMobile} />
                 </span>
               </ReactPopover>

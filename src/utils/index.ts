@@ -22,20 +22,23 @@ export const getYearsOfExperience = (
       1,
       Math.floor(experienceInMilliseconds / MILLISECONDS_IN_MONTH),
     );
-    return `${months} month${months > 1 ? "s" : ""}`;
+    return `~${months} month${months > 1 ? "s" : ""}`;
   }
 
-  const totalMonths = experienceInMilliseconds / MILLISECONDS_IN_MONTH;
-  let years = Math.floor(totalMonths / 12);
+  const totalMonths = Math.floor(
+    experienceInMilliseconds / MILLISECONDS_IN_MONTH,
+  );
+  const years = Math.floor(totalMonths / 12);
+  const remainingMonths = totalMonths % 12;
 
-  const remainingMonths = Math.floor(totalMonths % 12);
-  if (remainingMonths >= 6) {
-    years++;
-  }
+  const yearLabel = (n: number) => `${n} year${n !== 1 ? "s" : ""}`;
 
-  const yearStr = `${years} year${years !== 1 ? "s" : ""}`;
+  // 6+ months past a full year rounds up: 5 years 6 months -> "~6 years".
+  if (remainingMonths >= 6) return `~${yearLabel(years + 1)}`;
+  // 1-5 months past a full year: 5 years 1 month -> "5+ years".
+  if (remainingMonths >= 1) return `${years}+ years`;
 
-  return yearStr;
+  return yearLabel(years);
 };
 
 export const formatNumber = (value: number) => {
