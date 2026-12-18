@@ -215,11 +215,18 @@ export const contributions = [
 
 export const experiences = [
   {
+    name: "Open Innovation AI",
+    link: "https://openinnovation.ai",
+    role: "Senior Full-Stack Engineer",
+    start: "2026-10-01",
+    end: null,
+  },
+  {
     name: "Abu Dhabi Social Support Authority",
     link: "https://www.ssa.gov.ae",
     role: "Senior Software Engineer",
     start: "2024-05-15",
-    end: null,
+    end: "2026-10-01",
   },
   {
     name: "PriceWaterhouseCoopers (PwC)",
